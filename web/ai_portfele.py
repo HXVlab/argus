@@ -1,4 +1,4 @@
-"""Portfele AI: strategie z laboratorium prowadzone na zywo w wirtualnym portfelu (te same prowizje i silnik co portfele uzytkownika).
+"""Portfele AI: strategie z laboratorium prowadzone na zywo w wirtualnym portfelu (te same prowizje i silnik co portfele usera).
 Rebalans co N sesji wg specyfikacji strategii. Uruchamiane po sesji (cron) lub recznie: python3 ai_portfele.py [--teraz]"""
 import os, sys, json, time, math, datetime, copy
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'src'))
@@ -113,8 +113,10 @@ def synchronizuj_stopy():
         p, cash, pos, _ = portfel.state(c, pid, sync=False)
         have = {}
         for o in c.execute("select * from orders where portfolio_id=? and status='open' and type='stop' and side='sell'", (pid,)): have[o['isin']] = have.get(o['isin'], 0) + o['qty']
+        sprzedaz = {}   # otwarte sprzedaze rynkowe (np. decyzja klienta wg rekomendacji): stop NIE jest odtwarzany, bo rezerwowalby akcje i blokowal sprzedaz
+        for o in c.execute("select isin, qty from orders where portfolio_id=? and status='open' and type='market' and side='sell'", (pid,)): sprzedaz[o['isin']] = sprzedaz.get(o['isin'], 0) + o['qty']
         for isin, d in pos.items():
-            if d['qty'] <= 0 or have.get(isin) == d['qty']: continue
+            if d['qty'] <= 0 or have.get(isin) == d['qty'] or sprzedaz.get(isin, 0) >= d['qty']: continue
             c.execute("update orders set status='cancelled', closed_at=?, reason='zmiana ilosci pozycji' where portfolio_id=? and isin=? and status='open' and type='stop'", (time.time(), pid, isin))
             trig = round(d['cost'] / d['qty'] * (1 - pct / 100), 2 if d['cost'] / d['qty'] >= 1 else 3)
             c.execute("insert into orders(portfolio_id, created_at, isin, side, type, qty, limit_price, trigger_price, trail_pct, hwm, valid, grp, status, note) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
