@@ -1,0 +1,20 @@
+{
+ "name": "mom_lowvol",
+ "opis": "Momentum 6M + niska zmiennosc",
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  },
+  {
+   "factor": "vol",
+   "lb": 60,
+   "w": 1,
+   "dir": -1
+  }
+ ],
+ "top_n": 15,
+ "rebalance_days": 21
+}

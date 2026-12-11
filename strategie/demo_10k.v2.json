@@ -1,0 +1,27 @@
+{
+ "name": "demo_10k",
+ "opis": "Konto 10 tys.: momentum 6M + niska zmienność, 8 pozycji, rebalans co 21 sesji, stop loss 12% (spółki z obrotem od 150 tys. zł dziennie).",
+ "universe": {
+  "min_turnover_k": 150,
+  "avg_days": 60,
+  "min_price": 2.0
+ },
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  },
+  {
+   "factor": "vol",
+   "lb": 60,
+   "w": 1,
+   "dir": -1
+  }
+ ],
+ "filters": [],
+ "top_n": 8,
+ "rebalance_days": 21,
+ "stop_loss_pct": 12
+}

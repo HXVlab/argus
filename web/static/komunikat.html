@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Komunikat</title>
+<style>
+html{scrollbar-width:thin;scrollbar-color:#2a4a7a #0b1020}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0b1020}::-webkit-scrollbar-thumb{background:#2a4a7a;border-radius:6px;border:2px solid #0b1020}::-webkit-scrollbar-thumb:hover{background:#38bdf8}
+html,body{margin:0;height:100%;background:#0b1020;color:#dbe6ff;font:14px/1.5 system-ui,sans-serif}
+#tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid #1d2a4a;position:sticky;top:0;background:#0b1020;z-index:2}
+#tabs button{background:#16213f;color:#cfe0ff;border:1px solid #263a66;border-radius:14px;padding:4px 12px;cursor:pointer;font:inherit}
+#tabs button.on{background:#38bdf8;color:#04121f;border-color:#38bdf8}
+#tabs a{margin-left:auto;color:#8fb0e8;font-size:12px;align-self:center}
+#v{padding:14px 18px 40px}#g{display:none;height:calc(100% - 46px)}details{margin:8px 0}summary{cursor:pointer;color:#9ec8ff;font-weight:600;padding:4px 0}#g iframe{border:0;width:100%;height:100%;background:#fff}
+h1{font-size:18px;margin:0 0 6px}.m{color:#8fa6d6;font-size:12px;margin-bottom:12px}.b{display:inline-block;background:#16213f;border:1px solid #263a66;border-radius:10px;padding:1px 8px;font-size:12px;margin-right:6px}
+.t{white-space:pre-wrap;word-wrap:break-word;background:#0f1730;border:1px solid #1d2a4a;border-radius:10px;padding:12px;font-size:13px}
+.k{background:#0f1730;border:1px solid #2a4a7a;border-radius:10px;padding:10px 12px;margin:12px 0}.k b{color:#fff}.k div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #1d2a4a;padding:3px 0}
+a{color:#7cc4ff}.n{color:#8fa6d6;font-size:12px;margin-top:10px}
+</style>
+<div id="tabs"><button id="b1" class="on">Pełna treść komunikatu</button><a id="ext" href="#" title="Otwiera oryginał z GPW w oknie nad tą kolumną">Otwórz oryginał</a></div>
+<div id="v">Ładowanie…</div><div id="g"></div>
+<script>
+const id = new URLSearchParams(location.search).get('id'), $ = s => document.getElementById(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c])), f = (v, n = 2) => v == null ? '' : Number(v).toLocaleString('pl-PL', {maximumFractionDigits: n});
+const sekcje = t => { if (!t) return '<div class="t">Treść jeszcze niepobrana.</div>'; const p = t.split(/Nazwa arkusza:/); let h = '<div class="t">' + esc(p[0].trim()) + '</div>'; p.slice(1).forEach(x => { const i = x.search(/\s{1}(?=[A-ZĄĆĘŁŃÓŚŹŻ_])/); const nm = x.trim().split(/\s{2,}|\n/)[0].slice(0, 40); h += '<details><summary>Arkusz: ' + esc(nm) + '</summary><div class="t">' + esc(x.trim()) + '</div></details>'; }); return h; };
+(async () => {
+  const d = await (await fetch('/api/live/pelny?id=' + encodeURIComponent(id))).json();
+  if (!d.ok) { $('v').textContent = 'Nie znaleziono komunikatu w bazie.'; return; }
+  $('ext').dataset.u = d.gpw; $('ext').onclick = e => { e.preventDefault(); parent.postMessage({gpw: d.gpw}, '*'); };
+  let pdf = '';
+  if (d.pdf) pdf = `<div class="k"><b>Dane z wgranego PDF</b>${[['Osoba', d.pdf.osoba], ['Stanowisko', d.pdf.rola], ['Transakcja', d.pdf.charakter], ['Data', d.pdf.data_od + (d.pdf.data_do ? ' – ' + d.pdf.data_do : '')], ['Ilość', f(d.pdf.ilosc, 0)], ['Cena (średnia)', f(d.pdf.cena, 4) + ' ' + (d.pdf.waluta || '')], ['Wartość', f(d.pdf.wartosc, 0) + ' ' + (d.pdf.waluta || '')], d.pdf.zmiana ? ['Powiadomienie', 'korekta: ' + (d.pdf.powod || '')] : null].filter(Boolean).map(x => `<div><span>${esc(x[0])}</span><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+  $('v').innerHTML = `<h1>${esc(d.title)}</h1><div class="m"><span class="b">${esc(d.ticker || '')}</span><span class="b">${esc(d.system)} ${esc(d.number)}</span><span class="b">${esc(d.kat || 'bez kategorii')}</span>${esc(d.at)} · ${esc(d.issuer)}</div>${pdf}${sekcje(d.tresc)}${d.zalaczniki.length ? '<div class="n">Załączniki: ' + d.zalaczniki.map(a => esc(a.name)).join(', ') + ' (otwórz w nowej karcie na GPW; PDF przeciągnij na Argusa albo wgraj przyciskiem „Skanuj PDF”, żeby odczytać liczby)</div>' : ''}<div class="n">Treść pochodzi z naszej bazy (kopia z GPW). Kategoria nadana regułami.</div>`;
+  // insider bez kierunku: rozszerzenie (jesli zainstalowane) pobiera zalacznik PDF z GPW przegladarka uzytkownika, narzedzie czyta go i ustawia kupno/sprzedaz
+  if ((d.kat || '').startsWith('insider') && d.kier === 0 && !d.pdf && !sessionStorage['pdf_' + id]) {
+    const z = (d.zalaczniki || []).find(a => /\.pdf$/i.test(a.name));
+    if (z) {
+      sessionStorage['pdf_' + id] = 1; const rid = 'p' + Date.now(); const st = document.createElement('div'); st.className = 'n'; st.textContent = 'Pobieram załącznik PDF z GPW (rozszerzenie)…'; $('v').appendChild(st);
+      const t = setTimeout(() => { st.textContent = 'Rozszerzenie "Giełda: GPW" nie odpowiada (nie jest zainstalowane albo wymaga odświeżenia).'; }, 8000);
+      window.addEventListener('message', async ev => {
+        const m = ev.data; if (!m || m.gielda !== 'pdf' || m.id !== rid) return; clearTimeout(t);
+        if (!m.ok) { st.textContent = 'Nie udało się pobrać PDF: ' + (m.blad || ''); return; }
+        const bin = atob(m.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const fd = new FormData(); fd.append('plik', new Blob([u8], {type: 'application/pdf'}), z.name);
+        const r = await (await fetch('/api/live/skan', {method: 'POST', body: fd})).json();
+        st.textContent = r.ok ? 'Odczytano załącznik, kierunek zapisany. Odświeżam…' : 'Odczyt PDF nie powiódł się: ' + (r.blad || ''); if (r.ok) setTimeout(() => location.reload(), 2500);
+      });
+      window.postMessage({gielda: 'pobierz_pdf', id: rid, url: z.url}, '*');
+    }
+  }
+})();
+</script>

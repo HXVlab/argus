@@ -1,0 +1,14 @@
+{
+ "name": "mom6",
+ "opis": "Momentum 6 mies., 10 spolek",
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "top_n": 10,
+ "rebalance_days": 21
+}

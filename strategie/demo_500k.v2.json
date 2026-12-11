@@ -1,0 +1,27 @@
+{
+ "name": "demo_500k",
+ "opis": "Konto 500 tys.: płynne spółki (obrót od 3 mln zł dziennie), momentum 6M + niska zmienność, wagi równe, 10 pozycji, rebalans co 15 sesji, stop loss 12%.",
+ "universe": {
+  "min_turnover_k": 3000,
+  "avg_days": 60,
+  "min_price": 5.0
+ },
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  },
+  {
+   "factor": "vol",
+   "lb": 60,
+   "w": 1,
+   "dir": -1
+  }
+ ],
+ "weighting": "equal",
+ "top_n": 10,
+ "rebalance_days": 15,
+ "stop_loss_pct": 12
+}

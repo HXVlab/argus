@@ -1,0 +1,22 @@
+{
+ "name": "dip_w_trendzie",
+ "opis": "Odbicie po spadku 1M w dlugim trendzie wzrostowym (kurs>SMA200)",
+ "signals": [
+  {
+   "factor": "rev",
+   "lb": 21,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "filters": [
+  {
+   "factor": "sma",
+   "lb": 200,
+   "op": ">",
+   "value": 1.0
+  }
+ ],
+ "top_n": 15,
+ "rebalance_days": 10
+}

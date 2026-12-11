@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sterowanie skanerem</title>
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e6ecff;margin:0;padding:16px;max-width:560px;margin:auto}h1{font-size:18px}input{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:10px;border:1px solid #3a4a80;background:#121a34;color:#fff}
+.w{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{background:#1a2650;color:#e6ecff;border:1px solid #3a4a80;border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}button:hover{background:#26367a}.s{background:#3a1a30;border-color:#a04070}#st{margin-top:14px;color:#9db0e8;font-size:14px}small{color:#8090c0}</style>
+<h1>Skaner: wskaż cel</h1>
+<input id="q" placeholder="spółka (ticker lub nazwa) albo sektor" autocomplete="off" autofocus>
+<div class="w" id="sug"></div>
+<small>Sektory:</small><div class="w" id="gr"></div>
+<small>Dokument:</small><div class="w" id="dok"></div>
+<small>Szybki wybór:</small><div class="w" id="fast"></div>
+<div id="st">gotowy</div>
+<script>
+const B='/api/live/', q=document.getElementById('q'), sug=document.getElementById('sug'), st=document.getElementById('st');
+async function ust(typ,klucz,et){const r=await (await fetch(B+'cel/ustaw?typ='+typ+'&klucz='+encodeURIComponent(klucz))).json();st.textContent=r.ok?'wysłano: '+(et||klucz)+' (rozpoznanie trwa ok. 35 s)':'błąd';}
+function btn(parent,t,fn,cls){const b=document.createElement('button');b.textContent=t;if(cls)b.className=cls;b.onclick=fn;parent.appendChild(b);}
+fetch(B+'cel/szukaj?q=').then(r=>r.json()).then(d=>{d.grupy.forEach(g=>btn(document.getElementById('gr'),g,()=>ust('sektor',g),'s'));});
+btn(document.getElementById('dok'),'Pokaż losowy komunikat z liczbami',()=>ust('dokument','0','dokument'),'s');
+['PKN','PKO','KGH','CDR','PZU','ALE','LPP','DNP','PEO','JSW'].forEach(t=>btn(document.getElementById('fast'),t,()=>ust('spolka',t)));
+let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(async()=>{sug.innerHTML='';if(!q.value.trim())return;const d=await (await fetch(B+'cel/szukaj?q='+encodeURIComponent(q.value))).json();d.wyniki.forEach(w=>btn(sug,w.etykieta,()=>ust(w.typ,w.klucz,w.etykieta),w.typ==='sektor'?'s':''));},180);};
+q.onkeydown=async e=>{if(e.key==='Enter'){const r=await (await fetch(B+'cel/ustaw?q='+encodeURIComponent(q.value))).json();st.textContent=r.ok?'wysłano: '+r.etykieta:'nie znaleziono';}};
+</script>

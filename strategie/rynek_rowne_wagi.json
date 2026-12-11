@@ -1,0 +1,15 @@
+{
+ "name": "rynek_rowne_wagi",
+ "opis": "Odniesienie: wszystkie plynne spolki, rowne wagi",
+ "signals": [
+  {
+   "factor": "turn",
+   "lb": 60,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "top_n": 120,
+ "max_weight": 0.05,
+ "rebalance_days": 63
+}

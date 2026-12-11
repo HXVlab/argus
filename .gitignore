@@ -1,0 +1,14 @@
+dane/
+*.db
+*.db-*
+*.sqlite
+backup/
+__pycache__/
+*.pyc
+*.przed-*
+*.zip
+*.log
+.env
+poczta.json
+*.service
+*.bat

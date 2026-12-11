@@ -1,0 +1,15 @@
+{
+ "name": "mom_stop",
+ "opis": "Momentum 6M ze stop lossem 12%",
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "top_n": 12,
+ "rebalance_days": 21,
+ "stop_loss_pct": 12
+}

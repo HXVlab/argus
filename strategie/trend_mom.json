@@ -1,0 +1,22 @@
+{
+ "name": "trend_mom",
+ "opis": "Momentum 6M tylko spolki powyzej SMA200",
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "filters": [
+  {
+   "factor": "sma",
+   "lb": 200,
+   "op": ">",
+   "value": 1.0
+  }
+ ],
+ "top_n": 15,
+ "rebalance_days": 21
+}

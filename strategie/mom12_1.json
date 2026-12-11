@@ -1,0 +1,15 @@
+{
+ "name": "mom12_1",
+ "opis": "Momentum 12 mies. z pominieciem ostatniego miesiaca, 15 spolek",
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 252,
+   "skip": 21,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "top_n": 15,
+ "rebalance_days": 21
+}

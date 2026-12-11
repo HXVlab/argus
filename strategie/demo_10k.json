@@ -1,0 +1,50 @@
+{
+ "name": "demo_10k",
+ "opis": "Młody gracz, 10 tys.: ryzykuje cały kapitał (brak poduszki), akceptuje duże wahania wyniku i spadek do połowy. Strategia po audycie 9.12: momentum 6M z niską zmiennością (dane pokazują, że wysoka zmienność szkodzi), 8 spółek, stop 12%, cel zysku 30%.",
+ "universe": {
+  "min_turnover_k": 150,
+  "avg_days": 60,
+  "min_price": 2.0
+ },
+ "signals": [
+  {
+   "factor": "mom",
+   "lb": 126,
+   "w": 1,
+   "dir": 1
+  },
+  {
+   "factor": "vol",
+   "lb": 60,
+   "w": 1,
+   "dir": -1
+  }
+ ],
+ "filters": [],
+ "top_n": 8,
+ "rebalance_days": 21,
+ "stop_loss_pct": 12,
+ "profil": {
+  "nazwa": "Młody gracz",
+  "cel": "szybki wzrost kapitału, nawet kosztem dużych wahań",
+  "tolerancja_straty": "do -50%, wtedy zmiana strategii",
+  "horyzont": "3-12 miesięcy",
+  "styl": "agresywny: cały kapitał, krótszy horyzont, wyższy cel zysku",
+  "kapital": "ostatnie oszczędności, można stracić"
+ },
+ "cel_zysku_pct": 30,
+ "wejscie": {
+  "dni_transz": [
+   0,
+   3
+  ],
+  "wagi": [
+   0.6,
+   0.4
+  ],
+  "tolerancja": 0.01,
+  "dni": 7
+ },
+ "zrodlo": "radar",
+ "radar_profil": "10k"
+}

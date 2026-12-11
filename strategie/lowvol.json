@@ -1,0 +1,15 @@
+{
+ "name": "lowvol",
+ "opis": "Najnizsza zmiennosc (60 sesji), wagi odwrotne do zmiennosci",
+ "signals": [
+  {
+   "factor": "vol",
+   "lb": 60,
+   "w": 1,
+   "dir": -1
+  }
+ ],
+ "top_n": 20,
+ "weighting": "inv_vol",
+ "rebalance_days": 21
+}

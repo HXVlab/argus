@@ -1,0 +1,14 @@
+{
+ "name": "blisko_maksimum",
+ "opis": "Najblizej maksimum 52 tyg.",
+ "signals": [
+  {
+   "factor": "hi",
+   "lb": 252,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "top_n": 15,
+ "rebalance_days": 21
+}

@@ -1,0 +1,54 @@
+{
+ "name": "demo_500k",
+ "opis": "Biznesmen, 500 tys.: rezerwa, którą może zaryzykować, ale woli spokojnie budować zysk. 15 spółek, niska zmienność, wagi odwrotne do zmienności, wejścia cierpliwe.",
+ "profil": {
+  "nazwa": "Biznesmen, spokojny kapitał",
+  "cel": "stały wzrost powyżej inflacji i lokat",
+  "tolerancja_straty": "do -12%, reakcja już przy -8%",
+  "horyzont": "2-5 lat",
+  "styl": "zachowawczy, rozproszony, cierpliwy",
+  "kapital": "nadwyżki finansowe, nie na bieżące potrzeby"
+ },
+ "universe": {
+  "min_turnover_k": 3000,
+  "avg_days": 60,
+  "min_price": 5.0
+ },
+ "signals": [
+  {
+   "factor": "vol",
+   "lb": 120,
+   "w": 1.5,
+   "dir": -1
+  },
+  {
+   "factor": "mom",
+   "lb": 250,
+   "skip": 20,
+   "w": 1,
+   "dir": 1
+  }
+ ],
+ "filters": [],
+ "top_n": 15,
+ "weighting": "inv_vol",
+ "rebalance_days": 30,
+ "stop_loss_pct": 10,
+ "cel_zysku_pct": 15,
+ "wejscie": {
+  "dni_transz": [
+   0,
+   5,
+   10
+  ],
+  "wagi": [
+   0.34,
+   0.33,
+   0.33
+  ],
+  "tolerancja": 0.005,
+  "dni": 15
+ },
+ "zrodlo": "radar",
+ "radar_profil": "500k"
+}
