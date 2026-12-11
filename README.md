@@ -84,6 +84,10 @@ Wszystko to symulacje i testy na historii 2018-2026. Wagi radaru są częściowo
 - **Parser komunikatów się myli.** Audyt ręczny próbek: początkowo kategoria zła w 16% i kierunek zły w 28% przypadków; po poprawkach 2% i 5%, ale liczby podane błędnie w ok. 20%, a parser wyników finansowych w kolejnej próbie miał 39% błędów (głównie znak straty i okres). Dlatego liczby z parsera wymagają ostrożności.
 - **Test wielkości zakupów insiderów** czeka na dane (potrzeba co najmniej 200 transakcji).
 
+## Powiązane projekty HXVlab
+
+- [**backtest-sanity**](https://github.com/HXVlab/backtest-sanity): mała biblioteka (NumPy) i skill do Claude Code, które sprawdzają, czy strategia bije przypadek: bliźniak losowy, koszty, podział uczący/testowy, przeżywalność. Ta sama metoda, której Argus używa do oceny własnych kont.
+
 ## Podobne projekty
 
 Argus nie jest pierwszym projektem o polskiej giełdzie. Inne repozytoria skupiają się głównie na pobieraniu danych lub alertach o komunikatach; Argus dokłada warstwę oceny strategii i rekomendacji.
