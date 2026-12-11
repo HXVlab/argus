@@ -6,7 +6,13 @@ Argus to narzędzie, które sprawdza polskie spółki (GPW i NewConnect), gra wi
 
 > **To nie jest rekomendacja inwestycyjna ani doradztwo.** Projekt prywatny, konta wirtualne, wyniki symulacji nie gwarantują niczego w przyszłości.
 
-*English in short: a research toolkit for Polish stocks (WSE and NewConnect): filings reader, brokerage-account simulator, backtests that include delisted companies, a random-portfolio benchmark, and a scorecard of its own recommendations. Polish docs only for now. Not investment advice.*
+## English summary
+
+**Argus: stock-market research without the emotion.** A research toolkit for the Polish market (Warsaw Stock Exchange and NewConnect). It simulates a brokerage account with realistic costs (orders, tranches, stop-loss, commissions, tax), backtests strategies on a history that **includes delisted companies**, compares every strategy with a **random-portfolio twin**, studies how prices react to ESPI/EBI filings (abnormal returns, clustered errors, FDR correction) and **scores its own recommendations after the fact** against the index. Negative results are published too.
+
+- Stack: Python, FastAPI, SQLite, vanilla JS. No data is included: you collect your own (see *Uruchomienie*); respect the data sources' terms.
+- The system recommends, the human decides. Nothing trades by itself.
+- Docs are in Polish for now. **Not investment advice.**
 
 ## Skąd ten projekt
 
