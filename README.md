@@ -25,15 +25,33 @@ Argus powstał, żeby to przerwać. Zasady ustala się **przed** transakcją, ko
 
 ## Jak to wygląda
 
-Konto demo z liniami: wartość konta, WIG przeliczony na budżet i bliźniak losowy (mediana oraz pasmo 10-90% z 25 losowych portfeli). Nad wykresem karta backtestu z zastrzeżeniem, że wyniki są zawyżone i nie są obietnicą.
+*Źródło danych na zrzutach: GPW (Giełda Papierów Wartościowych w Warszawie), dane opóźnione o ok. 15 minut, prezentowane w celach edukacyjnych i badawczych. Zrzuty pochodzą z działającego Argusa po zebraniu własnych danych (repozytorium samych danych nie zawiera, instrukcja niżej).*
 
-![Konto demo](docs/img/konto-demo-wykres.png)
+**Konta demo** działają jak prawdziwe konto maklerskie: bilet zlecenia, plany wejścia w transzach, stop loss, prowizje, rekomendacje systemu "do decyzji" (człowiek akceptuje albo odrzuca) i profil inwestora dla każdego konta.
 
-Badanie zdarzeń: co robi kurs po komunikatach ESPI/EBI (nadwyżka ponad rynek, statystyka t, ocena wiarygodności).
+![Konta demo](docs/img/konta-demo.png)
+
+**Wykres konta** z linią WIG przeliczoną na budżet i bliźniakiem losowym (mediana i pasmo 10-90% z 25 losowych portfeli). Nad nim karta backtestu z zastrzeżeniem, że wyniki są zawyżone i nie są obietnicą.
+
+![Wykres konta demo](docs/img/konto-demo-wykres.png)
+
+**Badanie zdarzeń:** co robi kurs po komunikatach ESPI/EBI (nadwyżka ponad rynek, statystyka t, ocena wiarygodności) na ponad 155 tys. komunikatów.
 
 ![Badanie zdarzeń](docs/img/badanie-zdarzen.png)
 
-Indeksy GPW i mapa rynku (kafelek = spółka, wielkość wg kapitalizacji, kolor = zmiana kursu sesji). *Źródło danych: GPW (Giełda Papierów Wartościowych w Warszawie), dane opóźnione o ok. 15 minut, prezentowane w celach edukacyjnych i badawczych.*
+**Laboratorium strategii:** backtest z kosztami, podziałem na okres uczący i testowy oraz wynikiem po podatku. Pokazuje także strategie, które przegrywają z indeksem.
+
+![Laboratorium strategii](docs/img/laboratorium.png)
+
+**Screener** z filtrami (momentum, dywidendy, insiderzy kupują, skup akcji, wyniki r/r, ocena 0-100) i wyszukiwaniem opisanym własnymi słowami.
+
+![Screener](docs/img/screener.png)
+
+**Karta spółki** z wykresem świecowym, wskaźnikami (SMA, EMA, Bollinger, RSI, MACD), skalą logarytmiczną, korektą o operacje i zdarzeniami.
+
+![Karta spółki](docs/img/spolka-wykres.png)
+
+**Indeksy GPW i mapa rynku** (kafelek = spółka, wielkość wg kapitalizacji, kolor = zmiana kursu sesji).
 
 ![Indeksy GPW](docs/img/indeksy.png)
 
