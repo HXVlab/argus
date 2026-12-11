@@ -95,6 +95,10 @@ def przeplanuj(c, pid, dni_transz, wagi, dni):
 def _rec(c, pid, isin, akcja, regula, tresc, qty, cena):
     if c.execute("select 1 from rekom_sys where pid=? and isin=? and regula=? and status='open'", (pid, isin, regula)).fetchone(): return 0
     if c.execute("select 1 from rekom_sys where pid=? and isin=? and regula=? and created_at>?", (pid, isin, regula, _now() - 86400 * 2)).fetchone(): return 0
+    # decyzja klienta w ciagu 7 dni wycisza ta sama regule (bez powtarzania po decyzji "przyjmuje do wiadomosci")
+    if c.execute("select 1 from rekom_sys where pid=? and isin=? and regula=? and status!='open' and decided_at>?", (pid, isin, regula, _now() - 86400 * 7)).fetchone(): return 0
+    # czeka sprzedaz rynkowa tej pozycji (wyjscie w toku): bez nowych ostrzezen
+    if akcja != 'plan' and c.execute("select 1 from orders where portfolio_id=? and isin=? and status='open' and type='market' and side='sell'", (pid, isin)).fetchone(): return 0
     c.execute('insert into rekom_sys(pid,isin,created_at,akcja,regula,tresc,qty,cena_wtedy,status) values(?,?,?,?,?,?,?,?,?)', (pid, isin, _now(), akcja, regula, tresc, qty, cena, 'open'))
     try:
         import obserwowane
@@ -109,6 +113,12 @@ def _rec(c, pid, isin, akcja, regula, tresc, qty, cena):
 def skanuj():
     """Reguly: realizacja zysku, ostrzezenie przed stopem, wygasniecie planu, kupno doszlo do poziomu to robi silnik (limit)."""
     c = portfel.conn(); tabele(c); _dodaj_kolumny(c); n = 0; today = datetime.date.today().isoformat()
+    try:   # otwarte ostrzezenia/sprzedaze dla pozycji, ktorych juz nie ma: wygaszamy
+        for rr in c.execute("select id, pid, isin from rekom_sys where status='open' and akcja in ('warn','sell','sell_half')").fetchall():
+            q = c.execute("select coalesce(sum(case when side='buy' then qty else -qty end),0) q from trades where portfolio_id=? and isin=?", (rr['pid'], rr['isin'])).fetchone()['q']
+            if q <= 0: c.execute("update rekom_sys set status='wygasla', decided_at=? where id=?", (_now(), rr['id']))
+        c.commit()
+    except Exception as e: print('wygaszanie rekomendacji:', e, flush=True)
     try: aktywuj_plany(c)
     except Exception as e: print('aktywuj_plany:', e, flush=True)
     for r in c.execute("select pid, spec from ai_portfele where strategia like 'demo_%'").fetchall():
